@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .post { border: 1px solid #ddd; padding: 15px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .post h4 { margin: 0 0 5px; }
+    .caption { font-style: italic; color: #555; margin: 5px 0; }
+    .teacher { font-weight: bold; color: #007bff; margin: 5px 0; }
+    .post pre { white-space: pre-wrap; word-wrap: break-word; font-family: Arial, sans-serif; margin-top: 10px; }
+    .download { margin-top: 10px; display: inline-block; background: #28a745; color: #fff; padding: 6px 12px; border-radius: 5px; text-decoration: none; }
+    .download:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <h2>Welcome Student</h2>
+  <h3>Posts from Teachers</h3>
+  <div class="posts" id="posts"></div>
+  <script>
+    async function loadPosts() {
+      const res = await fetch("/api/posts")
+      const posts = await res.json()
+      const container = document.getElementById("posts")
+      container.innerHTML = posts.map(p => `
+        <div class="post">
+          <h4>${p.title}</h4>
+          <div class="teacher">Posted by: ${p.teacher}</div>
+          <div class="caption">${p.caption || ""}</div>
+          <pre>${p.content}</pre>
+          <a class="download" href="/api/posts/${p._id}/download">Download Original</a>
+          <br><small>${new Date(p.createdAt).toLocaleString()}</small>
+        </div>
+      `).join("")
+    }
+    loadPosts()
+  </script>
+</body>
+</html>

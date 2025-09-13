@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+  <h2>Teacher Admin Panel</h2>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="text" name="teacher" placeholder="Teacher Name" required><br>
+    <input type="file" name="file" accept=".pdf,.docx" required><br>
+    <input type="text" name="caption" placeholder="Enter caption"><br>
+    <button type="submit">Upload Post</button>
+  </form>
+  <div id="status"></div>
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault()
+      const formData = new FormData(e.target)
+      const res = await fetch("/api/admin/upload", { method: "POST", body: formData, headers: { "Authorization": "Bearer " + localStorage.getItem("token") } })
+      const data = await res.json()
+      document.getElementById("status").innerText = data.message || data.error
+    })
+  </script>
+</body>
+</html>

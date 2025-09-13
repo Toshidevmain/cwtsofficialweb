@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CWTS OFFICIAL WEB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #f4f6fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-wrapper {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      animation: fadeIn 0.6s ease;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #6c5ce7, #0984e3);
+      padding: 1.5rem;
+      text-align: center;
+      color: #fff;
+    }
+    .login-header img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+    }
+    .login-header h2 {
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+    .login-body {
+      padding: 2rem;
+    }
+    .login-body input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #dcdde1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+    .login-body input:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 6px rgba(108,92,231,0.3);
+      outline: none;
+    }
+    .login-body button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #6c5ce7;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .login-body button:hover {
+      background: #4834d4;
+    }
+    #status {
+      margin-top: 1rem;
+      color: red;
+      font-size: 0.9rem;
+      min-height: 20px;
+      text-align: center;
+    }
+    .login-footer {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 1rem;
+      color: #636e72;
+      background: #fafafa;
+      border-top: 1px solid #eee;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 480px) {
+      .login-body { padding: 1.5rem; }
+      .login-header h2 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-header">
+      <img src="https://i.postimg.cc/7ZVP5pVx/IMG-20250907-160550-857.jpg" alt="CWTS Logo">
+      <h2>CWTS OFFICIAL WEB</h2>
+    </div>
+    <div class="login-body">
+      <form id="loginForm">
+        <input type="text" name="number" placeholder="Number" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div id="status"></div>
+    </div>
+    <div class="login-footer">
+      © 2025 CWTS - DEVELOPED BY MARJHUN BAYLON
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault()
+      const formData = Object.fromEntries(new FormData(e.target).entries())
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      })
+      const data = await res.json()
+      if (data.success) {
+        localStorage.setItem("token", data.token)
+        if (data.role === "teacher") window.location.href = "/admin.html"
+        else window.location.href = "/dashboard.html"
+      } else {
+        document.getElementById("status").innerText = data.error
+      }
+    })
+  </script>
+</body>
+</html>
